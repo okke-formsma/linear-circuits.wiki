@@ -121,7 +121,7 @@ Capacitors in series: C_total = 1/Sum(1/C_n) (similar to resistors in parallel)
 
 
 # 6: Inductors
-
+* Compare an inductor to a flywheel in the water analogy. https://www.youtube.com/watch?v=0e03xw_GVyE
 * Inductors store energy in an electric field when current flows through. 
 * They block AC and allow DC through (inv. of capacitor). 
 * Used with capacitors to make tuned circuits for radio/tv
