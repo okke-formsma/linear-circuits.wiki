@@ -143,3 +143,10 @@ Inductors combine like resistors in series and parallel.
 * w(t) = integral_-oo^t P_abs(k)dk
 * w(t) = 1/2*(Cv^2) for constant v
 * w(t) = 1/2*(Li^2) for constant i
+
+# 6.1: DC behavior of reactive elements
+In steady state:
+* Inductors behave like short circuits: voltage drop 0, current as normal
+* Capacitors behave like open circuits: current 0, voltage drop as normal
+
+Which is which? Look at the symbol in the schematic, the capacitor is already almost an open circuit.
