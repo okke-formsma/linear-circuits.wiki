@@ -13,17 +13,26 @@ L | inductance | Henry (H)
 
 One coulomb is equal to a number of charged electrons.
 
-I = dQ/dt = V/R (Current is flow of electrons over time)
+Volt/Amperage/Power/Resistors
+* I = dQ/dt = V/R (Current is flow of electrons over time)
+* V = dW/dQ = RI (Voltage is the amount of energy per amount of electrons)
+* P = dW/dt = dW/dQ * dQ/dt = V * I =  V^2/R = RI^2 (power is energy over time)
+* R = V/I (Resistance is measured in voltage per current)
 
-V = dW/dQ = RI (Voltage is the amount of energy per amount of electrons)
- 
-P = dW/dt = dW/dQ * dQ/dt = V * I =  V^2/R = RI^2 (power is energy over time)
+Capacitors
+* C = Q/V (Charge in Farad is measured in coulomb per volt)
+* I = C*(dV/dt) 
 
-R = V/I (Resistance is measured in voltage per current)
+Inductors
+* V = L(di/dt)
+* I = 1/2 integral_t0^t v(k) + v(t0)
 
-C = Q/V (Charge in Farad is measured in coulomb per volt)
+Power in reactive elements
+* w(t) = 1/2*(Cv^2) for constant v
+* w(t) = 1/2*(Li^2) for constant i
+* P_absorbed = dw/dt = vi
+* P_supplied = -P_absorbed
 
-I = C*(dV/dt) 
 
 # 2: Kirchhoffs Voltage and Current laws
 
@@ -105,6 +114,7 @@ I = C*(dV/dt)
 
 v(t) = 1/C integral_t0^t i(t)dt + v(t0)
 
+
 Capacitors in parallel: C_total = Sum(C_n) (similar to resistors in series).
 
 Capacitors in series: C_total = 1/Sum(1/C_n) (similar to resistors in parallel)
@@ -128,3 +138,8 @@ I = 1/2 integral_t0^t v(k) + v(t0)
 
 Inductors combine like resistors in series and parallel.
 
+## Energy in reactive elements
+
+* w(t) = integral_-oo^t P_abs(k)dk
+* w(t) = 1/2*(Cv^2) for constant v
+* w(t) = 1/2*(Li^2) for constant i
