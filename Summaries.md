@@ -7,18 +7,23 @@ I | current | Ampere (A)
 V or e | voltage | Volt (v)
 w | energy | Joule (J)
 P | power | Watt (W)
-R | Resistance | Ohm
+R | resistance | Ohm
+C | capacitance | Farad (F)
+L | inductance | Henry (H)
 
 One coulomb is equal to a number of charged electrons.
 
-I = dQ/dt (Current is flow of electrons over time)
+I = dQ/dt = V/R (Current is flow of electrons over time)
 
-V = dW/dQ (Voltage is the amount of energy per amount of electrons)
+V = dW/dQ = RI (Voltage is the amount of energy per amount of electrons)
  
-P = dW/dt = dW/dQ * dQ/dt = V * I (power is energy over time)
+P = dW/dt = dW/dQ * dQ/dt = V * I =  V^2/R = RI^2 (power is energy over time)
 
-R = V/I or P = VI = V^2/R = RI^2 (Resistance limits voltage per current)
+R = V/I (Resistance is measured in voltage per current)
 
+C = Q/V (Charge in Farad is measured in coulomb per volt)
+
+I = C*(dV/dt) 
 
 # 2: Kirchhoffs Voltage and Current laws
 
@@ -46,8 +51,52 @@ Apply KVL on every loop in the to set up formulas in the form { R_1(I_1 - I_2) +
 4. Solve for unknowns
 
 Formula when considering KCL with outgoing voltages is simpler than ingoing:
-Sum(I_node) = 0A
-For every unknown node:
-(V1-V2)/R1 + (V1-V3)/R3 + ... = 0
-Solve for unknowns.
 
+(V1-V2)/R1 + (V1-V3)/R3 + ... = 0
+
+Create N formulas and solve for N unknowns.
+
+# 4: Circuit transformations
+## Thevenin equivalent circuits
+Simplify unknown circuit to a circuit with 1 voltage source + 1 resistor in series
+V_th = R_th + I_sc
+
+V_th | Thevenin voltage | Open circuit across a-b and find V_ab = V_th
+I_sc | Short-circuit current | short circuit across a-b and find current across ab.
+R_th | Circuit resistance | short voltage sources, open circuit current sources, find Rth. No dependent sources allowed!
+
+## Norton equivalent circuit
+A circuit with a voltage source and series resistor is equivalent to a circuit with a current source and parallel resistor (use V=RI)
+
+Use this to simplify circuits with multiple types of sources. Any linear circuit can be simplified to a Thevenin equivalent or Norton equivalent circuit.
+
+## Linearity and superposition
+* Linearity allows us to scale all voltage/current sources and measurements linearly (V'_anywhere = V_anywhere * a)
+* Superposition allows to sum voltage/current sources:
+ 1. Zero all sources but one (open current sources, short-circuit voltage sources). Find output V_unknown_1.
+ 2. Repeat 1 for each source.
+ 3. V_unknown = Sum(V_unknown_n)
+
+## Wye-delta transform
+* Transform a /_\ configuration of resistors to a Y config. Formulas like R1 = (Rb*Rc)/(Ra+Rb+Rc)
+
+## Wheatstone bridge
+* Can be used to measure resistance (in e.g. soil or water) using very little power.
+* Can be used to measure bending but canceling out lengthening by measuring on two sides.
+
+# 5: Capacitors and Inductors
+## Capacitors
+
+C | capacitance | Farad (F)
+
+C = Q/V (Charge in Farad is measured in coulomb per volt)
+
+I = C*(dV/dt) 
+
+v(t) = 1/C integral_t0^t i(t)dt + v(t0)
+
+Capacitors in parallel: add capacitance. 
+# 6: Inductors
+
+
+L | inductance | Henry (H)
