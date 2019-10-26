@@ -87,16 +87,44 @@ Use this to simplify circuits with multiple types of sources. Any linear circuit
 # 5: Capacitors and Inductors
 ## Capacitors
 
-C | capacitance | Farad (F)
+* Capacitors store electric charge. The higher the voltage applied across the capacitor, the higher the stored charge. Take heed of maximum voltage for a capacitor. If a capacitor is stored to full capacity it will not allow more current through.
+* Compare a capacitor with a membrane in a pipe that can only move so far, when the pressure (voltage) stops the stored water (charge) moves in the opposite direction.
+* Capacitors are used e.g. as a filter to reduce electrical noise, or to only allow AC through
 
-C = Q/V (Charge in Farad is measured in coulomb per volt)
+symbol | Quantity | Unit
+-|-|-
+C | capacitance | Farad (F)
+Q | charge | Coulomb
+V | voltage | volt
+
+C = Q/V (Capacitance in Farad is measured in coulomb per volt)
+
+Q = CV (Charge is equal to Capacitance times Voltage)
 
 I = C*(dV/dt) 
 
 v(t) = 1/C integral_t0^t i(t)dt + v(t0)
 
-Capacitors in parallel: add capacitance. 
+Capacitors in parallel: C_total = Sum(C_n) (similar to resistors in series).
+
+Capacitors in series: C_total = 1/Sum(1/C_n) (similar to resistors in parallel)
+
+
 # 6: Inductors
 
+* Inductors store energy in an electric field when current flows through. 
+* They block AC and allow DC through (inv. of capacitor). 
+* Used with capacitors to make tuned circuits for radio/tv
 
+symbol | Quantity | Unit
+-|-|-
 L | inductance | Henry (H)
+I | Current | Ampere (A)
+V | Voltage | Volt (V)
+
+V = L(di/dt)
+
+I = 1/2 integral_t0^t v(k) + v(t0)
+
+Inductors combine like resistors in series and parallel.
+
