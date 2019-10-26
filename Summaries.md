@@ -28,10 +28,11 @@ Inductors
 * I = 1/2 integral_t0^t v(k) + v(t0)
 
 Power in reactive elements
-* w(t) = 1/2*(Cv^2) for constant v
-* w(t) = 1/2*(Li^2) for constant i
 * P_absorbed = dw/dt = vi
 * P_supplied = -P_absorbed
+* w(t) = integral_-oo^t P_absorbed(k)dk
+* w(t) = 1/2*(Cv^2) for constant v (capacitors)
+* w(t) = 1/2*(Li^2) for constant i (inductors)
 
 
 # 2: Kirchhoffs Voltage and Current laws
@@ -140,7 +141,9 @@ Inductors combine like resistors in series and parallel.
 
 ## Energy in reactive elements
 
-* w(t) = integral_-oo^t P_abs(k)dk
+* P_absorbed = vi
+* P_supplied = -P_absorbed
+* w(t) = integral_-oo^t P_absorbed(k)dk
 * w(t) = 1/2*(Cv^2) for constant v
 * w(t) = 1/2*(Li^2) for constant i
 
